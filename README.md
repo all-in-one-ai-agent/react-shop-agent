@@ -22,7 +22,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-`.env`의 `MONOROUTER_API_KEY` 값을 본인에게 발급된 MonoRouter API 키로 바꾼 뒤 실행합니다. 실습은 MonoRouter의 Universal API를 통해 `gpt-5.6-terra`를 호출하므로 해당 모델을 사용할 수 있는 키가 필요합니다. 키는 로컬 `.env`에만 보관합니다. [MonoRouter API 키 발급 안내](https://monogpt.kr/support/kr/articles/monorouter-api-key)
+`.env`의 `MONOROUTER_API_KEY` 값을 본인에게 발급된 MonoRouter API 키로 바꾼 뒤 실행합니다. 키가 비어 있으면 실행 전에 안내 문구를 보여 주고 종료합니다. 실습은 MonoRouter의 Universal API를 통해 `gpt-5.6-terra`를 호출하므로 해당 모델을 사용할 수 있는 키가 필요합니다. 키는 로컬 `.env`에만 보관합니다. [MonoRouter API 키 발급 안내](https://monogpt.kr/support/kr/articles/monorouter-api-key)
 
 ```bash
 python compare_shop.py

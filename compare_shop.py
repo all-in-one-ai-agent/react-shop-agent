@@ -100,7 +100,11 @@ def main(llm):
 
 if __name__ == "__main__":
     load_dotenv(Path(__file__).with_name(".env"))
+    api_key = os.getenv("MONOROUTER_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit("MONOROUTER_API_KEY가 비어 있습니다. .env.example을 .env로 복사하고 키를 넣어 주세요.\n"
+                         "키 없이 흐름만 확인하려면: python verification/verify_offline.py")
     llm = ChatOpenAI(model="gpt-5.6-terra", temperature=0, max_tokens=1000,
-                     api_key=os.environ["MONOROUTER_API_KEY"].strip(),
+                     api_key=api_key,
                      base_url="https://monogpt.kr/api/monorouter/v1", max_retries=0)
     main(llm)
